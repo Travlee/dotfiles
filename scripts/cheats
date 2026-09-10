@@ -1,0 +1,53 @@
+#!/bin/bash
+
+# Hardcoded directory
+SEARCH_DIR="/home/lee/projects/personal-tech-cheat-sheet"
+
+# Check if at least one argument is provided
+if [ "$#" -lt 1 ]; then
+    echo "Usage: $0 [search_pattern_or_filename] <search_pattern?>"
+    exit 1
+fi
+
+#  Check for help command
+if [ "$1" == "--help" ]; then
+    printf "Usage: $0 [search_pattern_or_filename] <search_pattern>\n"
+    printf "Usage: $0 --[edit] <filename>\n"
+    printf "Usage: $0 --[help]\n"
+    printf "Available cheat files:\n"
+    ls $SEARCH_DIR | grep -v "^\." | awk -F '.' '{print $1}'
+    exit 0
+fi
+
+# Check for edit
+if [ "$1" == "--edit" ]; then
+    if [ ! -z ${2+x} ] && [ -f "$SEARCH_DIR/$2.md" ]; then
+	nvim "$SEARCH_DIR/$2.md"
+	exit 0
+    else
+	echo "Usage: $0 --edit <filename>"
+	exit 1
+    fi
+    exit 0
+fi
+
+# If only one argument is provided, search all files in the directory
+if [ "$#" -eq 1 ]; then
+    FILE_PATTERN="*"
+    SEARCH_PATTERN=$1
+else
+    FILE_PATTERN=$1
+    SEARCH_PATTERN=$2
+fi
+
+# Basically if just a file name is given, then show the whole file
+if [[ "$FILE_PATTERN" == "*" ]] && [ -f "$SEARCH_DIR/$SEARCH_PATTERN.md" ]; then
+    nvim "$SEARCH_DIR/$SEARCH_PATTERN.md"
+# If a specific file is specified and the search pattern is not empty, search within that file
+elif [ -f "$SEARCH_DIR/$FILE_PATTERN" ]; then
+    grep -iHn "${SEARCH_PATTERN}" "$SEARCH_DIR/$FILE_PATTERN"
+# Otherwise, search within all matching files
+else
+    find "$SEARCH_DIR" -type f -name "${FILE_PATTERN}*.md" -exec grep -iHn "${SEARCH_PATTERN}" {} +
+fi
+
