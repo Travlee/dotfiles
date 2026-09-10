@@ -1,0 +1,9 @@
+alias la='ls -lah'
+alias tn='tmux new -c $(pwd)'
+alias ta='tmux attach'
+alias tl='tmux list-sessions'
+alias python='/usr/bin/python3'
+#alias hugoserv="hugo server -D --disableFastRender --gc"
+alias hugoserv='hugo server -D --disableFastRender --ignoreCache  --gc'
+alias vim='nvim'
+alias godot="/mnt/c/Program Files/Godot-4.7/Godot_v4.7-stable_win64_console.exe"
