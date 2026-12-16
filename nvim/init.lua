@@ -1042,6 +1042,11 @@ require("cmake-tools").setup {
 -- ########
 require("odin")
 
+-- ########
+-- # Section GO
+-- ########
+require("go")
+
 -- Custom keymap file
 require("keymaps")
 
